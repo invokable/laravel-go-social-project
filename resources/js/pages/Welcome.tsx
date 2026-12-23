@@ -16,11 +16,14 @@ interface Props {
     profile?: string | null;
 }
 
-const providers = [
+const providers: { id: string; label: string; className: string; disabled?: boolean }[] = [
     { id: 'gitlab', label: 'Log in with GitLab', className: 'bg-[#fc6d26] hover:bg-[#e24329]' },
     { id: 'discord', label: 'Log in with Discord', className: 'bg-[#5865f2] hover:bg-[#4752c4]' },
     { id: 'line', label: 'Log in with LINE', className: 'bg-[#06c755] hover:bg-[#05a648]' },
-    { id: 'amazon', label: 'Log in with Amazon', className: 'bg-[#ff9900] hover:bg-[#e88b00]' },
+    // Amazon login was verified working on 2026-12-23, but the button is
+    // disabled in this demo: an unused Amazon Developer account can be
+    // deleted, so the demo credentials may stop working at any time.
+    { id: 'amazon', label: 'Log in with Amazon', className: 'bg-[#ff9900]', disabled: true },
 ];
 
 export default function Welcome({ laravelVersion, profile }: Props) {
@@ -39,16 +42,37 @@ export default function Welcome({ laravelVersion, profile }: Props) {
                 </p>
 
                 <div className="flex flex-col gap-3">
-                    {providers.map((provider) => (
-                        <a
-                            key={provider.id}
-                            href={`/auth/${provider.id}/redirect`}
-                            className={`rounded-sm px-5 py-2.5 text-center text-sm font-medium text-white ${provider.className}`}
-                        >
-                            {provider.label}
-                        </a>
-                    ))}
+                    {providers.map((provider) =>
+                        provider.disabled ? (
+                            <button
+                                key={provider.id}
+                                type="button"
+                                disabled
+                                aria-disabled="true"
+                                title="Verified working on 2026-12-23, but disabled in this demo"
+                                className={`cursor-not-allowed rounded-sm px-5 py-2.5 text-center text-sm font-medium text-white opacity-50 ${provider.className}`}
+                            >
+                                {provider.label} (disabled)
+                            </button>
+                        ) : (
+                            <a
+                                key={provider.id}
+                                href={`/auth/${provider.id}/redirect`}
+                                className={`rounded-sm px-5 py-2.5 text-center text-sm font-medium text-white ${provider.className}`}
+                            >
+                                {provider.label}
+                            </a>
+                        ),
+                    )}
                 </div>
+
+                <p className="mt-4 text-xs text-[#706f6c]">
+                    Amazon login was verified working on 2026-12-23, but the button is disabled in this demo because an
+                    unused Amazon Developer account can be deleted, so the demo credentials may stop working.
+                    <br />
+                    Amazonログインは2026-12-23に実機確認済みですが、Amazon
+                    Developerアカウントが未使用で削除されることがあるため、このデモではボタンを無効化しています。
+                </p>
 
                 {user && (
                     <section className="mt-8 border-t border-[#e3e3e0] pt-6">
