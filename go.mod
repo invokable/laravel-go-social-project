@@ -5,8 +5,8 @@ go 1.27.4
 ignore ./node_modules
 
 require (
-	github.com/invokable/laravel-go-social v0.1.0
-	go.laravel.com v0.4.0
+	github.com/invokable/laravel-go-social v0.3.0
+	go.laravel.com v0.5.0
 )
 
 require (

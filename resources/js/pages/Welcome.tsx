@@ -1,4 +1,4 @@
-// Demo page for laravel-go-social: try GitLab / Discord / LINE login.
+// Demo page for laravel-go-social: try GitLab / Discord / LINE / Amazon login.
 // No Laravel authentication and no user registration; the profile returned
 // by the provider is shown here once and then discarded.
 interface Profile {
@@ -20,6 +20,7 @@ const providers = [
     { id: 'gitlab', label: 'Log in with GitLab', className: 'bg-[#fc6d26] hover:bg-[#e24329]' },
     { id: 'discord', label: 'Log in with Discord', className: 'bg-[#5865f2] hover:bg-[#4752c4]' },
     { id: 'line', label: 'Log in with LINE', className: 'bg-[#06c755] hover:bg-[#05a648]' },
+    { id: 'amazon', label: 'Log in with Amazon', className: 'bg-[#ff9900] hover:bg-[#e88b00]' },
 ];
 
 export default function Welcome({ laravelVersion, profile }: Props) {
